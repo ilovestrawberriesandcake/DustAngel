@@ -1,0 +1,209 @@
+/* ---------- Design tokens ---------- */
+:root {
+  --bg: #0C090D;
+  --accent: #ff205b;
+  --text: #fcfcff;
+  --text-soft: #e6e5ed;
+  --text-muted: #e8e6ee;
+
+  --font-body: "Ubuntu", sans-serif;
+  --font-heading: Arial, sans-serif;
+  --font-korean: "Black Han Sans", sans-serif;
+  --font-shark: "Cormorant", serif;
+  --font-bite: arial, sans-serif;
+
+}
+
+
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+p {
+  color: var(--text);
+  line-height: 1.2;
+}
+
+h1, h2 {
+  font-family: var(--font-heading);
+  color: var(--text-soft);
+}
+
+h1 {
+  text-align: center;
+  padding: 5px;
+  margin-top: 0;
+}
+
+h2 { font-weight: 700; }
+
+a { color: var(--text-soft); }
+
+:lang(ko) { font-family: var(--font-korean); }
+:lang(zh) { font-family: "WDXL Lubrifont SC", sans-serif; }
+
+hr {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin: 30px 25px;
+}
+
+/* ---------- Header ---------- */
+.header {
+  position: relative;
+  z-index: 2;
+  padding: 20px 25px;
+  text-align: center;
+  background-color: var(--accent);
+
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+.header h1 {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.title-ko {
+  margin-top: 0;
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--text-soft);
+}
+
+.tagline {
+  max-width: 600px;
+  margin: 15px auto 0;
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 1.1rem;
+  letter-spacing: 0.50px;
+  font-weight: 700;
+  font-family: var(--font-shark);
+}
+
+.hero-graphic { margin-bottom: 30px; }
+
+.hero-graphic img {
+  display: block;
+  width: 100%;
+}
+
+.shark-title {
+  font-family: var(--font-shark);
+  font-size: 2.2rem;
+  margin-right: 5px;
+}
+.bite-title {
+  font-family: var(--font-bite);
+}
+
+/* ---------- Navbar (slides down on hover / keyboard focus) ---------- */
+.navbar-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 50;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  padding: 15px 25px;
+  background-color: transparent;
+}
+
+
+.logo {
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: var(--text-soft);
+  font-family: var(--font-shark);
+  font-style: italic;
+}
+
+.nav-links {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--text-soft);
+}
+
+.logo, .nav-links a {
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Cards ---------- */
+.card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  padding: 0 25px;
+}
+
+.card {
+  flex: 0 0 auto;
+  min-width: 220px;
+  max-width: 280px;
+  margin: 12px 0;
+  padding: 16px;
+  overflow: hidden;
+  background-color: var(--accent);
+  border-radius: 16px;
+  box-shadow: 0 6px 5px rgba(0, 0, 0, 0.1);
+  transition: transform 0.1s ease-in-out;
+}
+
+.card:hover {
+  transform: scale(1.05) translateY(-5px);
+}
+
+.card img,
+.card video {
+  display: block;
+  width: 100%;
+  margin-bottom: 4px;
+  border-radius: 8px;
+}
+
+.card-title {
+  text-align: left;
+  color: var(--text-soft);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.card-title:hover {
+  color: #fff;
+  transform: scale(1.02);
+}
+
+/* ---------- Accessibility ---------- */
+/* Only the sliding navbar is toned down for "reduce motion"; card hovers stay on. */
+@media (prefers-reduced-motion: reduce) {
+  .navbar { transition: none; }
+}
