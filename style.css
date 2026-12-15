@@ -11,6 +11,7 @@
   --font-korean: "Black Han Sans", sans-serif;
   --font-shark: "Cormorant", serif;
   --font-bite: arial, sans-serif;
+  --carousel-ratio: 16 / 5;
 
 }
 
@@ -34,6 +35,7 @@ p {
 h1, h2 {
   font-family: var(--font-heading);
   color: var(--text-soft);
+  
 }
 
 h1 {
@@ -69,6 +71,7 @@ hr {
 .header h1 {
   margin-bottom: 0;
   padding-bottom: 0;
+  
 }
 
 .title-ko {
@@ -89,11 +92,90 @@ hr {
   font-family: var(--font-shark);
 }
 
-.hero-graphic { margin-bottom: 30px; }
+.carousel {
+  position: relative;
+  margin-bottom: 30px;
+}
 
-.hero-graphic img {
+.carousel-track {
+  display: flex;
+  overflow-x: auto;                 /* lets slides scroll sideways */
+  scroll-snap-type: x mandatory;    /* each swipe/scroll snaps to a slide */
+  scroll-behavior: smooth;
+  scrollbar-width: none;            /* hide the scrollbar (Firefox) */
+}
+
+.carousel-track::-webkit-scrollbar { display: none; }  /* hide it (Chrome/Safari) */
+
+.carousel-track:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+}
+
+.carousel-slide {
+  flex: 0 0 100%;                   /* one slide = the full width */
+  margin: 0;
+  scroll-snap-align: start;
+  aspect-ratio: var(--carousel-ratio);
+}
+
+.carousel-slide img {
   display: block;
   width: 100%;
+  height: 100%;
+  object-fit: cover;                /* crop to fill the shape instead of squashing */
+  object-position: var(--pos, 50% 50%);  /* which part of the image to keep (set per slide in the HTML) */
+}
+
+/* previous / next buttons */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: var(--text);
+  background-color: rgba(12, 9, 13, 0.45);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.carousel-btn:hover,
+.carousel-btn:focus-visible { background-color: var(--accent); }
+
+.carousel-prev { left: 15px; }
+.carousel-next { right: 15px; }
+
+/* dots */
+.carousel-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.carousel-dots button {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+}
+
+.carousel-dots button[aria-current="true"] { background-color: var(--accent); }
+
+/* on narrow phones a 16:5 strip gets very thin, so use a taller shape there */
+@media (max-width: 700px) {
+  :root { --carousel-ratio: 16 / 9; }
 }
 
 .shark-title {
@@ -157,6 +239,61 @@ hr {
   text-shadow: 0 1px 5px rgba(0, 0, 0, 0.6);
 }
 
+/* ---------- Expandable card stuff ---------- */
+.card-more summary {
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none;
+}
+
+.card-more summary::-webkit-details-marker { display: none; } 
+
+.card-more summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.3s ease;
+
+}
+
+.card-more[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+.card-more summary:hover {
+  color: var(--text-soft);
+}
+
+.card-more summary:focus-visible {
+  outline: 2px solid var(--text-soft);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.card-more-body p {
+  margin: 4px 0 8px;
+}
+
+.card-more {
+  interpolate-size:allow-keywords;
+}
+
+.card-more::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition: block-size 0.3s ease, content-visibility 0.3s ease allow-discrete;
+}
+
+.card-more[open]::details-content {
+  block-size: auto;
+  content-visibility: visible;
+}
+
+
 /* ---------- Cards ---------- */
 .card-grid {
   display: flex;
@@ -164,17 +301,19 @@ hr {
   justify-content: center;
   gap: 25px;
   padding: 0 25px;
+  align-items: flex-start;
 }
 
 .card {
   flex: 0 0 auto;
   min-width: 220px;
   max-width: 280px;
+  
   margin: 12px 0;
   padding: 16px;
   overflow: hidden;
   background-color: var(--accent);
-  border-radius: 16px;
+  border-radius: 10px;
   box-shadow: 0 6px 5px rgba(0, 0, 0, 0.1);
   transition: transform 0.1s ease-in-out;
 }

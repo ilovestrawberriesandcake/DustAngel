@@ -33,40 +33,82 @@
   <header class="header">
     <h1><span class="shark-title">SHARK</span><span class="bite-title">BITE</span></h1>
     <h2 class="title-ko" lang="ko">샤크바이트</h2>
-    <h2 class="tagline">On Thee We Gaze</h2>
+    <h2 class="tagline">Jarvis, sort by swag</h2>
   </header>
 
   <main>
-    <div class="hero-graphic">
-      <!-- TIP: rename "iffy iffy.png" to "iffy-iffy.png" (no spaces) and update this path -->
-      <img src="images/iffy-iffy.png" alt="Sharkbite banner graphic">
-    </div>
+    <main>
+    <section class="carousel" aria-roledescription="carousel" aria-label="Featured work">
+      <div class="carousel-track" tabindex="0">
+        <!-- Each <figure> is one slide. Copy one to add an image.
+             --pos controls which part of the image stays visible after cropping (x y). -->
+        <figure class="carousel-slide" style="--pos: 50% 50%">
+          <img src="images/iffy-iffy.png" alt="Pink-haired model holding a straw against a bright blue sky">
+        </figure>
+        <figure class="carousel-slide" style="--pos: 50% 30%">
+          <img src="images/giselle.webp" alt="Purple poster design with large bold lettering">
+        </figure>
+        <figure class="carousel-slide" style="--pos: 50% 29%">
+          <img src="images/jinsol.jpg" alt="Music discography website design mockup">
+        </figure>
+        <figure class="carousel-slide" style="--pos: 50% 8%">
+          <img src="images/karina.png" alt="Black and white album artwork with a winged horse">
+        </figure>
+        <figure class="carousel-slide" style="--pos: 50% 30%">
+          <img src="images/Untitled-129.png" alt="Magazine-style portrait design with vertical lettering">
+        </figure>
+      </div>
+
+      <button class="carousel-btn carousel-prev" type="button" aria-label="Previous image">&#8249;</button>
+      <button class="carousel-btn carousel-next" type="button" aria-label="Next image">&#8250;</button>
+      <div class="carousel-dots"></div>
+    </section>
 
     <section class="card-grid" aria-label="Services">
       <article class="card">
         <h2 class="card-title">Web Design</h2>
         <img src="images/homepage.png" alt="Example of a website design" loading="lazy">
-        <p>We offer high quality designs for websites, driven by the needs of our clients.</p>
+        <details class="card-more">
+            <summary>Click to find out more</summary>
+          <div class="card-more-body">
+            <p>...the text that appears when opened...</p>
+          </div>
+        </details>
       </article>
 
       <article class="card">
         <h2 class="card-title">Promotion Development</h2>
         <img src="images/breath_in_and_visualize_textured.png" alt="Example of promotional artwork" loading="lazy">
-        <p>Sharkbite offers comprehensive solutions to promotional content.</p>
+        <details class="card-more">
+            <summary>Click to find out more</summary>
+          <div class="card-more-body">
+            <p>...the text that appears when opened...</p>
+          </div>
+        </details>
       </article>
 
       <article class="card">
         <h2 class="card-title">Video Production</h2>
         <video autoplay muted loop playsinline aria-label="Sample video work">
-          <source src="images/yejiyeji.mp4" type="video/mp4">
+          <source src="images/kazuhalaz.mp4" type="video/mp4">
         </video>
-        <p>Videos tailored to your brand and audience.</p>
+        <details class="card-more">
+            <summary>Click to find out more</summary>
+          <div class="card-more-body">
+            <p>...the text that appears when opened...</p>
+          </div>
+        </details>
       </article>
 
       <article class="card">
         <h2 class="card-title">Suite Tutoring</h2>
         <img src="images/suitetutoring.png" alt="Suite tutoring preview" loading="lazy">
-        <p>Producing your own content is the cheapest way to get what you want. Why pay us to make it for you when you can do it exactly how you want?</p>
+        <details class="card-more">
+            <summary>Click to find out more</summary>
+          <div class="card-more-body">
+            <p>...the text that appears when opened...</p>
+          </div>
+        </details>
       </article>
     </section>
 
