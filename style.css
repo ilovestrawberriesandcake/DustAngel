@@ -101,11 +101,13 @@ hr {
   display: flex;
   overflow-x: auto;                 /* lets slides scroll sideways */
   scroll-snap-type: x mandatory;    /* each swipe/scroll snaps to a slide */
-  scroll-behavior: smooth;
   scrollbar-width: none;            /* hide the scrollbar (Firefox) */
 }
 
 .carousel-track::-webkit-scrollbar { display: none; }  /* hide it (Chrome/Safari) */
+
+/* while carousel.js is sliding, snapping is paused so the two don't fight */
+.carousel-track.is-animating { scroll-snap-type: none; }
 
 .carousel-track:focus-visible {
   outline: 2px solid var(--accent);
@@ -127,25 +129,45 @@ hr {
   object-position: var(--pos, 50% 50%);  /* which part of the image to keep (set per slide in the HTML) */
 }
 
-/* previous / next buttons */
+/* previous / next arrows (no circle, just a drawn chevron) */
 .carousel-btn {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 40px;
-  height: 40px;
+  width: 56px;                      /* big invisible click area around the arrow */
+  height: 90px;
+  padding: 0;
   border: 0;
-  border-radius: 50%;
-  font-size: 1.8rem;
-  line-height: 1;
+  background: none;
+  font-size: 0;                     /* hides the text arrow in the HTML; we draw our own below */
   color: var(--text);
-  background-color: rgba(12, 9, 13, 0.45);
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.6));  /* keeps it readable on bright images */
+  transition: color 0.2s ease;
 }
 
+.carousel-btn::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 22px;                      /* arrow size */
+  height: 22px;
+  border-top: 3px solid currentColor;   /* arrow thickness */
+  border-left: 3px solid currentColor;
+}
+
+.carousel-prev::before { transform: translate(-30%, -50%) rotate(-45deg); }   /* points left */
+.carousel-next::before { transform: translate(-70%, -50%) rotate(135deg); }   /* points right */
+
 .carousel-btn:hover,
-.carousel-btn:focus-visible { background-color: var(--accent); }
+.carousel-btn:focus-visible { color: var(--accent); }
+
+.carousel-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -8px;
+  border-radius: 8px;
+}
 
 .carousel-prev { left: 15px; }
 .carousel-next { right: 15px; }
