@@ -2,6 +2,7 @@
 :root {
   --bg: #0C090D;
   --accent: #ff205b;
+  --accent-soft: #ffb627;
   --text: #fcfcff;
   --text-soft: #e6e5ed;
   --text-muted: #e8e6ee;
@@ -11,11 +12,23 @@
   --font-korean: "Black Han Sans", sans-serif;
   --font-shark: "Cormorant", serif;
   --font-bite: arial, sans-serif;
-  --carousel-ratio: 16 / 5;
+  --carousel-ratio: 16 / 6;
+
+  --card-media-ratio: 1 / 1;   /* shape of every card's image/video: 1/1 square, 4/3 wide, 4/5 tall */
+  --card-width: 260px;
+
+  --header-height: 100vh;                     /* the top image fills the whole screen */
+  --header-pos: 50% 40%;                      /* 0% = top of the photo, 100% = bottom */
 
 }
 
 
+
+/* On phones, 100vh can be taller than the visible screen (the address bar gets in the way);
+   100svh is the height that's actually visible, so use it wherever the browser supports it. */
+@supports (height: 100svh) {
+  :root { --header-height: 100svh; }
+}
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -40,11 +53,27 @@ h1, h2 {
 
 h1 {
   text-align: center;
-  padding: 5px;
+  
   margin-top: 0;
 }
 
 h2 { font-weight: 700; }
+
+h3 {
+  font-family: var(--font-shark);
+  color: var(--text-soft);
+  font-weight: 700;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+h4 {
+  font-family: var(--font-shark);
+  color: var(--text-soft);
+  font-weight: 700;
+  text-align: center;
+  font-size: 0.875rem;
+}
 
 a { color: var(--text-soft); }
 
@@ -59,23 +88,74 @@ hr {
 
 /* ---------- Header ---------- */
 .header {
-  position: relative;
-  z-index: 2;
-  padding: 20px 25px;
-  text-align: center;
-  background-color: var(--accent);
-
+  position: sticky;                 /* stays pinned to the top while the rest of the page scrolls over it */
+  top: 0;
+  z-index: 0;                       /* sits underneath the page content */
+  text-align: left;
+  background-color: var(--bg);
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+  /* no "display: inline-block" here: that made the header shrink to the image's own width */
 }
+
+.overlay-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: left;
+  color: var(--text);
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.6);
+}
+
+.testimage {
+  display: block;
+  width: 100%;                      /* stretch across the whole page */
+  height: var(--header-height);     /* fixed height, so a tall photo doesn't fill the screen */
+  object-fit: cover;                /* crop the image to fit instead of squashing it */
+  object-position: var(--header-pos);  /* which part of the photo stays visible (x y) */
+}
+
+/* ---------- Scroll fade ----------
+   scroll-fade.js sets --hero-fade on .header: 0 at the top of the page, 1 once you've scrolled away.
+   opacity: 1 is fully visible and 0 is invisible, so "1 - fade" runs from visible to gone.
+   If the script doesn't load, the "0" fallback keeps everything visible. */
+.testimage {
+  opacity: calc(1 - var(--hero-fade, 0));
+}
+
+.overlay-text {
+  opacity: calc(1 - var(--hero-fade, 0) * 1.6);   /* the *1.6 makes the text vanish sooner than the image */
+}
+
+/* The page content needs a solid background so it covers the pinned image as it slides up */
+main,
+footer {
+  position: relative;
+  z-index: 1;
+  background-color: var(--bg);
+}
+
+main { padding-top: 30px; }
 
 .header h1 {
   margin-bottom: 0;
   padding-bottom: 0;
-  
+}
+
+.quote-spacer {
+  margin-bottom: 60px;
+
+  text-align: center;
+
+}
+
+.full-title {
+  text-align: left;
 }
 
 .title-ko {
   margin-top: 0;
+  margin-bottom: -15px;
   font-size: 1.1rem;
   font-weight: 400;
   color: var(--text-soft);
@@ -83,8 +163,8 @@ hr {
 
 .tagline {
   max-width: 600px;
-  margin: 15px auto 0;
-  text-align: center;
+  margin-right: 15px;
+  text-align: left;
   color: var(--text-soft);
   font-size: 1.1rem;
   letter-spacing: 0.50px;
@@ -94,6 +174,7 @@ hr {
 
 .carousel {
   position: relative;
+  margin-top: 30px;
   margin-bottom: 30px;
 }
 
@@ -105,9 +186,6 @@ hr {
 }
 
 .carousel-track::-webkit-scrollbar { display: none; }  /* hide it (Chrome/Safari) */
-
-/* while carousel.js is sliding, snapping is paused so the two don't fight */
-.carousel-track.is-animating { scroll-snap-type: none; }
 
 .carousel-track:focus-visible {
   outline: 2px solid var(--accent);
@@ -203,10 +281,12 @@ hr {
 .shark-title {
   font-family: var(--font-shark);
   font-size: 2.2rem;
-  margin-right: 5px;
+
+  
 }
 .bite-title {
   font-family: var(--font-bite);
+  
 }
 
 /* ---------- Navbar (slides down on hover / keyboard focus) ---------- */
@@ -262,7 +342,12 @@ hr {
 }
 
 /* ---------- Expandable card stuff ---------- */
+
+
+
+
 .card-more summary {
+  color: var(--text-soft);
   display: flex;
   justify-content: space-between;
   cursor: pointer;
@@ -287,7 +372,7 @@ hr {
 }
 
 .card-more summary:hover {
-  color: var(--text-soft);
+  color: var(--text);
 }
 
 .card-more summary:focus-visible {
@@ -318,19 +403,16 @@ hr {
 
 /* ---------- Cards ---------- */
 .card-grid {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  /* as many equal columns as fit, each between 220px and the card width; leftover space is split evenly */
+  grid-template-columns: repeat(auto-fit, minmax(220px, var(--card-width, 260px)));
   justify-content: center;
-  gap: 25px;
+  gap: 45px;
   padding: 0 25px;
-  align-items: flex-start;
+  align-items: start;               /* an opened card grows without stretching its neighbours */
 }
 
 .card {
-  flex: 0 0 auto;
-  min-width: 220px;
-  max-width: 280px;
-  
   margin: 12px 0;
   padding: 16px;
   overflow: hidden;
@@ -348,11 +430,16 @@ hr {
 .card video {
   display: block;
   width: 100%;
+  aspect-ratio: var(--card-media-ratio, 1 / 1);   /* every image/video gets the same shape... */
+  object-fit: cover;                       /* ...and is cropped to fit it, never squashed */
+  object-position: var(--pos, 50% 50%);    /* which part to keep (set per card in the HTML) */
   margin-bottom: 4px;
   border-radius: 8px;
 }
 
+
 .card-title {
+  min-height: 2.4em;                /* room for two lines, so a one-line title doesn't pull its image up */
   text-align: left;
   color: var(--text-soft);
   transition: color 0.2s ease, transform 0.2s ease;
@@ -362,6 +449,44 @@ hr {
   color: #fff;
   transform: scale(1.02);
 }
+
+
+
+/* ---------- Team Grid ---------- */
+
+.team { padding: 40px 25px; }
+
+.team-heading { 
+  text-align: center; 
+  margin-bottom: 30px; 
+
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 220px));
+  justify-content: center;
+  gap: 30px 25px;
+}
+
+.team-member { margin: 0; text-align: center; }
+
+.team-member img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: var(--pos, 50% 20%);
+  border-radius: 8px;
+}
+
+.team-member figcaption {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.team-member .name { display: block; font-weight: 700; color: var(--text); }
 
 /* ---------- Accessibility ---------- */
 /* Only the sliding navbar is toned down for "reduce motion"; card hovers stay on. */

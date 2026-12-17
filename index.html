@@ -12,6 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Ubuntu:wght@400;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+  <script src="scroll-fade.js" defer></script>
   <script src="carousel.js" defer></script>
 </head>
 
@@ -19,7 +21,7 @@
 
   <!-- This is a test for git -->
 
-  <!-- Hover the top edge (or Tab into it) to reveal the nav -->
+  <!-- Floating nav bar at the top of the webpage-->
   <div class="navbar-animation">
     <nav class="navbar" aria-label="Main">
       <div class="logo">SBC</div>
@@ -31,32 +33,43 @@
     </nav>
   </div>
 
+
+
+
   <header class="header">
-    <h1><span class="shark-title">SHARK</span><span class="bite-title">BITE</span></h1>
+    <img src="images/testing-image.webp" alt="test image" class="testimage">
+  <div class="overlay-text">
+    <h1 class="full-title"><span class="shark-title">SHARK</span><span class="bite-title">BITE</span></h1>
     <h2 class="title-ko" lang="ko">샤크바이트</h2>
     <h2 class="tagline">Jarvis, sort by swag</h2>
+  </div>
   </header>
 
   <main>
+
+  <div class="quote-spacer">
+    <h3 class="quote">"There is nothing more dreadful than the habit of doubt. Doubt separates people. It is a poison that disintegrates friendships and breaks up pleasant relations. It is a thorn that irritates and hurts; it is a sword that kills."</h3>
+    <h4 class="quote-author">- Buddha</h4>
+  </div>
   
     <section class="carousel" aria-roledescription="carousel" aria-label="Featured work">
       <div class="carousel-track" tabindex="0">
         <!-- Each <figure> is one slide. Copy one to add an image.
              --pos controls which part of the image stays visible after cropping (x y). -->
         <figure class="carousel-slide" style="--pos: 50% 50%">
-          <img src="images/iffy-iffy.png" alt="Pink-haired model holding a straw against a bright blue sky">
+          <img src="images/iffy-iffy.png" alt="placeholder">
         </figure>
         <figure class="carousel-slide" style="--pos: 50% 30%">
-          <img src="images/giselle.webp" alt="Purple poster design with large bold lettering">
+          <img src="images/placeholder.png" alt="placeholder">
         </figure>
         <figure class="carousel-slide" style="--pos: 50% 29%">
-          <img src="images/jinsol.jpg" alt="Music discography website design mockup">
+          <img src="images/placeholder.png" alt="placeholder">
         </figure>
         <figure class="carousel-slide" style="--pos: 50% 8%">
-          <img src="images/karina.png" alt="Black and white album artwork with a winged horse">
+          <img src="images/placeholder.png" alt="placeholder">
         </figure>
         <figure class="carousel-slide" style="--pos: 50% 30%">
-          <img src="images/Untitled-129.png" alt="Magazine-style portrait design with vertical lettering">
+          <img src="images/placeholder.png" alt="placeholder">
         </figure>
       </div>
 
@@ -113,11 +126,23 @@
       </article>
     </section>
 
-    <section class="card-grid" aria-label="Our team">
-      <div class="card">
-        <h2>Our team</h2>
-        <p>placeholder</p>
+    <section class="Our-team" aria-labelledby="team-heading">
+      <h2 class="team-heading">our team</h2>
+      <div class="team-grid">
+        <figure class="team-member">
+          <img src="images/portrait-1.jpg" alt="Ricky portrait" loading="lazy">
+          <figcaption><span class="name">Ricky</span>Founder &amp; editor</figcaption>
+        </figure>
+       <figure class="team-member">
+          <img src="images/portrait-2.jpg" alt="San portrait" loading="lazy">
+          <figcaption><span class="name">San</span>Editor &amp; Content Creator</figcaption>
+        </figure>
+        <figure class="team-member">
+          <img src="images/portrait-yeji.jpg" alt="Yeji portrait" loading="lazy">
+          <figcaption><span class="name">Yeji</span>Yeji impersonator & LARP Coordinator</figcaption>
+        </figure>
       </div>
+        
     </section>
   </main>
 
