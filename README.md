@@ -3,9 +3,9 @@
 ## About the author(s)
 Founder: Somi
 Info:
-  University student
-  Creative hobby editor for 6 years
-  Creative professional editor for 1 years  
+  - University student
+  - Creative hobby editor for 6 years
+  - Creative professional editor for 1 years  
 From Somi:
   Hi! I'm somi :> I'm currently a uni student studying chemistry and graphic design, my favorite music artists are Billie Eilish, Elle Coves, Cochise, Purple Kiss, AESPA, and Joe Hisaishi
 
